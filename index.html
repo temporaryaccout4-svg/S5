@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry My Baccha Movie</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+  overflow: hidden;
+}
+
+/* scenes */
+.scene {
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 15px;
+}
+
+.active { display: flex; }
+
+/* buttons */
+.btn {
+  padding: 12px 18px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 25px;
+}
+
+/* ===== CUTE START ===== */
+.cute {
+  font-size: 24px;
+  font-weight: bold;
+  color: #222;
+  animation: pop 1.5s infinite;
+}
+
+@keyframes pop {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ===== CHARACTERS ===== */
+.characters {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.charBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bounce 1.2s infinite;
+}
+
+.charBox:nth-child(2) { animation-delay: 0.2s; }
+.charBox:nth-child(3) { animation-delay: 0.4s; }
+
+.charBox img {
+  width: 60px;
+}
+
+.board {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: white;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ff4d6d;
+}
+
+/* bounce */
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ===== GIFT BOX ===== */
+.box {
+  width: 140px;
+  height: 140px;
+  background: #ffb6c1;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+.box::before,
+.box::after {
+  content: "";
+  position: absolute;
+  background: red;
+}
+
+.box::before {
+  width: 20px;
+  height: 100%;
+  left: 60px;
+}
+
+.box::after {
+  width: 100%;
+  height: 20px;
+  top: 60px;
+}
+
+/* ===== LETTER ===== */
+.envelope {
+  width: 180px;
+  height: 120px;
+  background: #ff8fa3;
+  position: relative;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  border-left: 90px solid transparent;
+  border-right: 90px solid transparent;
+  border-bottom: 70px solid #ff6b81;
+}
+
+.paper {
+  width: 260px;
+  height: 320px;
+  background: #fffdf7;
+  position: absolute;
+  top: 50%;
+  transform: translateY(150%);
+  opacity: 0;
+  padding: 15px;
+  border-radius: 10px;
+  transition: 1s;
+  text-align: left;
+}
+
+#letterText {
+  font-family: cursive;
+  font-size: 16px;
+  white-space: pre-line;
+  color: #333;
+}
+
+/* ===== FINAL CRAZY END ===== */
+.final {
+  font-size: 20px;
+  font-weight: bold;
+  color: #222;
+  animation: shake 0.6s infinite;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .charBox img { width: 50px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 CUTE START -->
+<div class="scene active" id="s1">
+  <div class="cute">🌸 A small cute story for you 🌸</div>
+  <button class="btn" onclick="next(2)">Tap to start</button>
+</div>
+
+<!-- SCENE 2 CHARACTERS -->
+<div class="scene" id="s2">
+  <div class="cute">They are coming with my feelings ❤️</div>
+
+  <div class="characters">
+    <div class="charBox">
+      <img src="https://i.imgur.com/3Gf8Q8W.png">
+      <div class="board">SORRY</div>
+    </div>
+
+    <div class="charBox">
+      <img src="https://i.imgur.com/7kXz9Qp.png">
+      <div class="board">LOVE YOU</div>
+    </div>
+
+    <div class="charBox">
+      <img src="https://i.imgur.com/1Q9ZQ9m.png">
+      <div class="board">FORGIVE ME</div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="next(3)">Next</button>
+</div>
+
+<!-- SCENE 3 GIFT -->
+<div class="scene" id="s3">
+  <div class="cute">A gift for you 🎁</div>
+  <div class="box" onclick="next(4)"></div>
+</div>
+
+<!-- SCENE 4 LETTER -->
+<div class="scene" id="s4">
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+  </div>
+
+  <div class="paper" id="paper">
+    <div id="letterText"></div>
+  </div>
+</div>
+
+<!-- SCENE 5 FINAL -->
+<div class="scene" id="s5">
+  <div class="final">
+
+I love you my baccha ❤️<br><br>
+
+If you aren't angry then give me a message of<br>
+<b>“I love you too 😘😚”</b><br><br>
+
+------<br><br>
+
+I am sorry my baccha.<br>
+I shouldn't have done that.<br>
+Please forgive me.<br>
+I can't see you sitting upset with me.<br>
+Sorry my baccha. Love you ❤️
+
+  </div>
+</div>
+
+<script>
+
+let current = 1;
+
+function next(n){
+  document.getElementById("s"+current).classList.remove("active");
+  current = n;
+  document.getElementById("s"+current).classList.add("active");
+}
+
+/* letter */
+function openLetter(){
+  document.getElementById("paper").style.transform = "translateY(0)";
+  document.getElementById("paper").style.opacity = "1";
+  typeLetter();
+
+  setTimeout(()=> {
+    next(5);
+    crazyHearts();
+  }, 7000);
+}
+
+/* handwriting */
+const text =
+`My baccha ❤️
+
+I hurt you and I regret it.
+You mean everything to me.
+
+I miss you 😔
+Please forgive me...
+
+I love you so much ❤️😚`;
+
+let i = 0;
+
+function typeLetter(){
+  if(i < text.length){
+    document.getElementById("letterText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeLetter, 30);
+  }
+}
+
+/* crazy ending hearts */
+function crazyHearts(){
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (10 + Math.random()*25) + "px";
+    document.body.appendChild(h);
+
+    setTimeout(()=> h.remove(), 4000);
+  }, 200);
+}
+
+</script>
+
+</body>
+</html>
